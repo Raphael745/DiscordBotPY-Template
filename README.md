@@ -13,8 +13,8 @@ Une base de bot Discord en Python. Inclut un système de chargement des commande
 Pour commencer, clonez ce dépôt et installez les dépendances :
 
 ```bash
-git clone https://github.com/Raphael745/DiscordBotTS-Template.git
-cd DiscordBotTS-Template
+git clone https://github.com/Raphael745/DiscordBotPY-Template.git
+cd DiscordBotPY-Template
 python -m venv venv
 .\venv\Scripts\Activate.ps1 # Pour PowerShell
 # source venv/bin/activate # Pour Bash/Zsh
