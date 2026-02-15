@@ -16,8 +16,13 @@ Pour commencer, clonez ce dépôt et installez les dépendances :
 git clone https://github.com/Raphael745/DiscordBotPY-Template.git
 cd DiscordBotPY-Template
 python -m venv venv
-.\venv\Scripts\Activate.ps1 # Pour PowerShell
-# source venv/bin/activate # Pour Bash/Zsh
+
+# Pour Windows (PowerShell)
+.\venv\Scripts\Activate.ps1
+
+# Pour Linux/macOS (Bash/Zsh)
+source venv/bin/activate
+
 pip install -r requirements.txt
 ```
 
