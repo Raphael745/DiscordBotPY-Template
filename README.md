@@ -1,6 +1,6 @@
-# DiscordBotTS Template
+# DiscordBotPy Template
 
-Une base de bot Discord en TypeScript. Inclut un système de chargement des commandes et événements, une gestion des logs avancée avec support du débogage, et une architecture prête pour vos projets. Développez rapidement votre bot avec cette template.
+Une base de bot Discord en Python. Inclut un système de chargement des commandes et événements, une gestion des logs avancée avec support du débogage, et une architecture prête pour vos projets. Développez rapidement votre bot avec cette template.
 
 ## Table des matières
 - [Installation](#installation)
@@ -15,13 +15,18 @@ Pour commencer, clonez ce dépôt et installez les dépendances :
 ```bash
 git clone https://github.com/Raphael745/DiscordBotTS-Template.git
 cd DiscordBotTS-Template
-npm install
+python -m venv venv
+.\venv\Scripts\Activate.ps1 # Pour PowerShell
+# source venv/bin/activate # Pour Bash/Zsh
+pip install -r requirements.txt
 ```
 
-Ensuite, compilez le projet TypeScript en JavaScript :
+Créez un fichier `requirements.txt` à la racine de votre projet avec les dépendances suivantes :
 
-```bash
-npm run build
+```
+discord.py==2.3.2
+python-dotenv==1.0.0
+colorama==0.4.6
 ```
 
 ## Configuration
@@ -40,41 +45,31 @@ GUILD_ID=VOTRE_GUILD_ID (Optionnel, pour les commandes de guilde uniquement)
 - `CLIENT_ID`: L'ID de votre application bot. Également disponible sur le portail des développeurs.
 - `GUILD_ID`: L'ID du serveur (guilde) où vous souhaitez enregistrer vos commandes slash. Si vous souhaitez enregistrer les commandes globalement, vous pouvez omettre cette ligne.
 
-### Fichier `config.json`
+### Fichier `config.py`
 
-Le fichier `config.json` contient des paramètres globaux pour le bot. Actuellement, il inclut une option pour activer ou désactiver le mode débogage.
+Le fichier `config.py` contient des paramètres globaux pour le bot. Actuellement, il inclut une option pour activer ou désactiver le mode débogage.
 
-```json
-{
-    "debug": false
-}
+```python
+DEBUG = False
 ```
 
-- `"debug": true`: Active les logs de débogage détaillés dans la console.
-- `"debug": false`: Désactive les logs de débogage.
+- `DEBUG = True`: Active les logs de débogage détaillés dans la console.
+- `DEBUG = False`: Désactive les logs de débogage.
 
 ## Lancement du Bot
 
-Pour lancer le bot en production (après compilation) :
+Pour lancer le bot :
 
 ```bash
-npm start
-```
-
-Pour le développement (avec rechargement automatique et exécution directe des fichiers TypeScript) :
-
-```bash
-npm run dev
+python -m src_py.main
 ```
 
 ## Système de Débogage
 
-Le bot intègre un système de logs détaillé. Pour activer les messages de débogage, modifiez le fichier `config.json` et définissez `"debug"` sur `true` :
+Le bot intègre un système de logs détaillé. Pour activer les messages de débogage, modifiez le fichier `config.py` et définissez `DEBUG` sur `True` :
 
-```json
-{
-    "debug": true
-}
+```python
+DEBUG = True
 ```
 
 Lorsque le mode débogage est activé, des informations supplémentaires sur le chargement des commandes, des événements et le flux d'exécution des interactions seront affichées dans la console, ce qui est utile pour le développement et le dépannage.
